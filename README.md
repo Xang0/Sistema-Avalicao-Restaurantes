@@ -11,14 +11,15 @@ Projeto de Implementação Django para a disciplina **GAC116 - Programação Web
 
 ## Integrantes
 
-- Nome do Aluno 1 (Contribuidor GitHub)
-- Nome do Aluno 2 (Contribuidor GitHub)
+- Marcus Mendonça ([@Marcus-Programmer](https://github.com/Marcus-Programmer))
+- Alexandre Moraes ([@Xang0](https://github.com/Xang0))
 
 ## Tecnologias
 
 - **Backend:** Django 4 + Django REST Framework
-- **Frontend:** Angular 19 (CSS responsivo)
-- **Banco de Dados:** PostgreSQL 14
+- **Admin:** Django Unfold (tema customizado)
+- **Frontend:** Angular 19 (CSS responsivo customizado)
+- **Banco de Dados:** PostgreSQL 14 (com fallback SQLite para dev)
 - **Infraestrutura:** Docker e Docker Compose
 
 ## Estrutura do projeto
