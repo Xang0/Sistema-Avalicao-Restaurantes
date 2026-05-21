@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from django.urls import reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -13,6 +14,10 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
 INSTALLED_APPS = [
+    # Unfold deve vir ANTES do django.contrib.admin
+    "unfold",
+    "unfold.contrib.filters",
+    "unfold.contrib.forms",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -24,6 +29,80 @@ INSTALLED_APPS = [
     "corsheaders",
     "restaurants",
 ]
+
+UNFOLD = {
+    "SITE_TITLE": "Avaliação de Restaurantes",
+    "SITE_HEADER": "Painel Administrativo",
+    "SITE_URL": "/",
+    "SITE_SYMBOL": "restaurant",
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "COLORS": {
+        "font": {
+            "subtle-light": "107 114 128",
+            "subtle-dark": "156 163 175",
+            "default-light": "75 85 99",
+            "default-dark": "209 213 219",
+            "important-light": "17 24 39",
+            "important-dark": "243 244 246",
+        },
+        "primary": {
+            "50": "255 247 237",
+            "100": "255 231 209",
+            "200": "254 205 170",
+            "300": "253 164 107",
+            "400": "251 120 42",
+            "500": "196 92 38",
+            "600": "163 74 28",
+            "700": "128 58 22",
+            "800": "96 43 16",
+            "900": "64 29 11",
+            "950": "40 18 7",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "Restaurantes",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Restaurantes",
+                        "icon": "restaurant",
+                        "link": reverse_lazy(
+                            "admin:restaurants_restaurant_changelist"
+                        ),
+                    },
+                    {
+                        "title": "Avaliações",
+                        "icon": "star",
+                        "link": reverse_lazy(
+                            "admin:restaurants_review_changelist"
+                        ),
+                    },
+                ],
+            },
+            {
+                "title": "Controle de Acesso",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Usuários",
+                        "icon": "person",
+                        "link": reverse_lazy("admin:auth_user_changelist"),
+                    },
+                    {
+                        "title": "Grupos",
+                        "icon": "group",
+                        "link": reverse_lazy("admin:auth_group_changelist"),
+                    },
+                ],
+            },
+        ],
+    },
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
