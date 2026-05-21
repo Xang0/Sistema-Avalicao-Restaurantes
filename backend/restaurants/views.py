@@ -1,5 +1,10 @@
+"""
+Camada de controle da API (DRF) — recebe HTTP, aplica permissões e chama serializers.
+
+Fluxo: requisição → view → serializer → model → resposta JSON.
+"""
 from django.contrib.auth.models import User
-from rest_framework import generics, permissions, status
+from rest_framework import generics, permissions
 from rest_framework.authtoken.models import Token
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.response import Response
@@ -16,6 +21,12 @@ from .serializers import (
 
 
 class IsAdminOrReadOnly(permissions.BasePermission):
+    """
+    Permissão customizada para restaurantes:
+    - GET (listar/ver): qualquer pessoa
+    - POST (criar): apenas usuário com is_staff=True (admin)
+    """
+
     def has_permission(self, request, view):
         if request.method in permissions.SAFE_METHODS:
             return True
@@ -23,12 +34,19 @@ class IsAdminOrReadOnly(permissions.BasePermission):
 
 
 class RegisterView(generics.CreateAPIView):
+    """POST /api/auth/register/ — cadastro público de usuário."""
+
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
 
 
 class LoginView(ObtainAuthToken):
+    """
+    POST /api/auth/login/ — valida credenciais e retorna token + dados do usuário.
+    O Angular guarda o token e envia em Authorization: Token <chave>.
+    """
+
     def post(self, request, *args, **kwargs):
         serializer = self.serializer_class(
             data=request.data, context={"request": request}
@@ -45,6 +63,8 @@ class LoginView(ObtainAuthToken):
 
 
 class MeView(APIView):
+    """GET /api/auth/me/ — retorna o usuário autenticado pelo token."""
+
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
@@ -52,26 +72,38 @@ class MeView(APIView):
 
 
 class RestaurantListCreateView(generics.ListCreateAPIView):
-    queryset = Restaurant.objects.all()
-    permission_classes = [IsAdminOrReadOnly]
+    """
+    GET  /api/restaurants/ — lista todos (público)
+    POST /api/restaurants/ — cadastra novo (somente admin)
+    """
 
-    def get_serializer_class(self):
-        if self.request.method == "GET" and "pk" not in self.kwargs:
-            return RestaurantSerializer
-        return RestaurantSerializer
+    queryset = Restaurant.objects.all()
+    serializer_class = RestaurantSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class RestaurantDetailView(generics.RetrieveAPIView):
+    """
+    GET /api/restaurants/{id}/ — detalhe com avaliações aninhadas.
+    prefetch_related evita consultas N+1 ao banco.
+    """
+
     queryset = Restaurant.objects.prefetch_related("reviews__user")
     serializer_class = RestaurantDetailSerializer
     permission_classes = [permissions.AllowAny]
 
 
 class ReviewListCreateView(generics.ListCreateAPIView):
+    """
+    GET  /api/reviews/?restaurant=1 — lista avaliações (filtro opcional)
+    POST /api/reviews/ — cria avaliação (usuário autenticado)
+    """
+
     serializer_class = ReviewSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
     def get_permissions(self):
+        # POST exige login; GET permanece público
         if self.request.method == "POST":
             return [permissions.IsAuthenticated()]
         return [permissions.AllowAny()]
@@ -84,4 +116,5 @@ class ReviewListCreateView(generics.ListCreateAPIView):
         return queryset
 
     def perform_create(self, serializer):
+        # Associa o usuário da requisição — o cliente não pode enviar outro user
         serializer.save(user=self.request.user)

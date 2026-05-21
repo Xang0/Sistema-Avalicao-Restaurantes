@@ -1,7 +1,15 @@
+"""
+Configurações globais do projeto Django (core).
+
+Define apps instalados, banco de dados, middleware, autenticação da API,
+CORS para o Angular e tema do painel admin.
+"""
 import os
 from pathlib import Path
+
 from django.urls import reverse_lazy
 
+# Raiz do backend/ (pasta que contém manage.py)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -13,23 +21,25 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
+# Apps registrados no projeto: Django nativo + DRF + CORS + domínio do sistema
 INSTALLED_APPS = [
-    # Unfold deve vir ANTES do django.contrib.admin
+    # Tema visual do admin (deve vir antes de django.contrib.admin)
     "unfold",
     "unfold.contrib.filters",
     "unfold.contrib.forms",
     "django.contrib.admin",
-    "django.contrib.auth",
+    "django.contrib.auth",  # Model User usado em Review
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "rest_framework",
-    "rest_framework.authtoken",
-    "corsheaders",
-    "restaurants",
+    "rest_framework",  # API REST para o Angular
+    "rest_framework.authtoken",  # Tokens de autenticação (login)
+    "corsheaders",  # Permite requisições do frontend em outra origem
+    "restaurants",  # App com models, views e admin do negócio
 ]
 
+# Personalização do Django Admin (Unfold)
 UNFOLD = {
     "SITE_TITLE": "Avaliação de Restaurantes",
     "SITE_HEADER": "Painel Administrativo",
@@ -104,13 +114,14 @@ UNFOLD = {
     },
 }
 
+# Pipeline processada em toda requisição (ordem importa)
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "corsheaders.middleware.CorsMiddleware",
+    "corsheaders.middleware.CorsMiddleware",  # CORS antes da resposta
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",  # request.user
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -134,6 +145,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "core.wsgi.application"
 
+# PostgreSQL no Docker; SQLite em desenvolvimento local sem variáveis de ambiente
 if os.environ.get("POSTGRES_DB"):
     DATABASES = {
         "default": {
@@ -176,16 +188,20 @@ USE_TZ = True
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Configuração global do Django REST Framework (API JSON)
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
+        # Angular envia: Authorization: Token <chave>
         "rest_framework.authentication.TokenAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
+        # Permissões específicas são definidas em cada view
         "rest_framework.permissions.AllowAny",
     ],
 }
 
+# Origens permitidas para o frontend Angular chamar a API
 CORS_ALLOWED_ORIGINS = os.environ.get(
     "CORS_ALLOWED_ORIGINS",
     "http://localhost:4200,http://127.0.0.1:4200",

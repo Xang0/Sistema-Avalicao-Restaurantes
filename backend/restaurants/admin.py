@@ -1,3 +1,9 @@
+"""
+Interface administrativa Django (/admin/) — segundo canal de gestão.
+
+Usa os mesmos models da API, mas sem passar por serializers/views REST.
+Alternativa ao painel Admin do Angular para cadastrar restaurantes.
+"""
 from django.contrib import admin
 from unfold.admin import ModelAdmin, TabularInline
 
@@ -5,7 +11,7 @@ from .models import Restaurant, Review
 
 
 class ReviewInline(TabularInline):
-    """Inline de avaliações dentro da página do restaurante."""
+    """Exibe avaliações na mesma tela de edição do restaurante."""
 
     model = Review
     extra = 0
@@ -18,6 +24,8 @@ class ReviewInline(TabularInline):
 
 @admin.register(Restaurant)
 class RestaurantAdmin(ModelAdmin):
+    """CRUD de restaurantes no painel admin."""
+
     list_display = ("name", "display_rating", "display_review_count", "created_at")
     search_fields = ("name", "description")
     list_filter = ("created_at",)
@@ -27,6 +35,7 @@ class RestaurantAdmin(ModelAdmin):
 
     @admin.display(description="Média ★")
     def display_rating(self, obj):
+        """Reutiliza a property average_rating do model."""
         rating = obj.average_rating
         if rating is None:
             return "—"
@@ -40,6 +49,8 @@ class RestaurantAdmin(ModelAdmin):
 
 @admin.register(Review)
 class ReviewAdmin(ModelAdmin):
+    """Listagem e filtros de todas as avaliações."""
+
     list_display = ("restaurant", "user", "display_stars", "created_at")
     list_filter = ("rating", "restaurant")
     search_fields = ("user__username", "restaurant__name", "comment")

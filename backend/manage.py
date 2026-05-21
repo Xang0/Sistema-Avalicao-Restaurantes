@@ -1,12 +1,17 @@
 #!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
+"""
+Ponto de entrada da linha de comando do Django.
+
+Usado para tarefas administrativas: runserver, migrate, createsuperuser, etc.
+Define qual módulo de settings carregar (core.settings) e repassa os argumentos ao Django.
+"""
 import os
 import sys
 
 
 def main():
-    """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
+    # Indica ao Django onde estão as configurações do projeto
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
@@ -18,5 +23,5 @@ def main():
     execute_from_command_line(sys.argv)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
