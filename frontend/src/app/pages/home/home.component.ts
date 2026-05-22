@@ -1,3 +1,7 @@
+/**
+ * Página inicial (rota /).
+ * Lista todos os restaurantes via GET /api/restaurants/ e exibe cards com média de estrelas.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Restaurant } from '../../models/restaurant.model';
@@ -52,6 +56,7 @@ import { RestaurantService } from '../../services/restaurant.service';
 export class HomeComponent implements OnInit {
   private readonly restaurantService = inject(RestaurantService);
 
+  // Signals: estado reativo que atualiza o template automaticamente
   readonly restaurants = signal<Restaurant[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
@@ -69,6 +74,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  /** Converte média numérica em representação visual ★/☆ */
   starsDisplay(avg: number | null): string {
     if (avg === null) return '☆☆☆☆☆';
     const full = Math.round(avg);

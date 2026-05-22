@@ -1,3 +1,7 @@
+/*
+ * Estilos globais da aplicação (layout responsivo, cards, formulários, botões).
+ * Usados por todos os componentes via classes como .card, .btn-primary, .grid.
+ */
 :root {
   --bg: #f4f6f8;
   --surface: #ffffff;

@@ -1,3 +1,7 @@
+/**
+ * Detalhe do restaurante (rota /restaurantes/:id).
+ * GET /api/restaurants/{id}/ retorna dados + lista de avaliações (reviews).
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -16,6 +20,7 @@ import { AuthService } from '../../services/auth.service';
       <p class="error">{{ error() }}</p>
       <a routerLink="/" class="btn btn-secondary">Voltar</a>
     } @else {
+      <!-- "as r" só é permitido no @if principal, não em @else if -->
       @if (restaurant(); as r) {
         <a routerLink="/" class="back-link">← Voltar</a>
         <section class="page-header">
@@ -73,6 +78,7 @@ export class RestaurantDetailComponent implements OnInit {
   readonly error = signal('');
 
   ngOnInit(): void {
+    // :id vem de app.routes.ts → path 'restaurantes/:id'
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.restaurantService.get(id).subscribe({
       next: (data) => {

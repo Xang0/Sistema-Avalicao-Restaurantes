@@ -1,3 +1,7 @@
+/**
+ * Tela de cadastro (rota /cadastro).
+ * POST /api/auth/register/ e em seguida login automático para obter o token.
+ */
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -56,6 +60,7 @@ export class RegisterComponent {
     const { username, password } = this.form.getRawValue();
     this.auth.register(username!, password!).subscribe({
       next: () => {
+        // Login após cadastro para já deixar o usuário autenticado
         this.auth.login(username!, password!).subscribe({
           next: () => {
             this.loading.set(false);

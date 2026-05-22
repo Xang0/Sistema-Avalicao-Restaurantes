@@ -1,3 +1,7 @@
+/**
+ * Tela de login (rota /login).
+ * POST /api/auth/login/ → AuthService salva token → redireciona para home.
+ */
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';

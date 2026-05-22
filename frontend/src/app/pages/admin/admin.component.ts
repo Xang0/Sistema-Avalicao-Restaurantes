@@ -1,3 +1,7 @@
+/**
+ * Painel do administrador (rota /admin, protegida por adminGuard).
+ * POST /api/restaurants/ — no Django só usuário is_staff pode criar.
+ */
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RestaurantService } from '../../services/restaurant.service';

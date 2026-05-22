@@ -1,3 +1,7 @@
+/**
+ * Guard de rota — protege /avaliar/:id.
+ * Redireciona para /login se o usuário não tiver token (não autenticado).
+ */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';

@@ -32,6 +32,75 @@ Projeto de Implementação Django para a disciplina **GAC116 - Programação Web
 └── requirements.txt
 ```
 
+## Modelo Entidade-Relacionamento (MER)
+
+Banco de dados: **PostgreSQL** (`restaurante_db`). O diagrama inclui as tabelas do app `restaurants`, o usuário padrão do Django (`auth_user`) e o token da API (`authtoken_token`).
+
+### Diagrama
+
+```mermaid
+erDiagram
+    AUTH_USER {
+        bigint id PK
+        varchar username UK
+        varchar password
+        varchar email
+        boolean is_staff
+        boolean is_active
+        datetime date_joined
+    }
+
+    AUTHTOKEN_TOKEN {
+        varchar key PK
+        bigint user_id FK UK
+        datetime created
+    }
+
+    RESTAURANTS_RESTAURANT {
+        bigint id PK
+        varchar name
+        text description
+        datetime created_at
+    }
+
+    RESTAURANTS_REVIEW {
+        bigint id PK
+        bigint restaurant_id FK
+        bigint user_id FK
+        int rating
+        text comment
+        datetime created_at
+    }
+
+    AUTH_USER ||--o{ RESTAURANTS_REVIEW : escreve
+    RESTAURANTS_RESTAURANT ||--o{ RESTAURANTS_REVIEW : recebe
+    AUTH_USER ||--o| AUTHTOKEN_TOKEN : autentica
+```
+
+### Relacionamentos
+
+| Relacionamento | Cardinalidade | Descrição |
+|----------------|---------------|-----------|
+| **User → Review** | 1 : N | Um usuário pode avaliar vários restaurantes. |
+| **Restaurant → Review** | 1 : N | Um restaurante recebe várias avaliações. |
+| **User + Restaurant → Review** | — | No máximo **1** avaliação por par (usuário, restaurante). |
+| **User → Token** | 1 : 0..1 | Token de autenticação da API (DRF). |
+
+**Exclusão:** `ON DELETE CASCADE` em `Review` quando `User` ou `Restaurant` é removido.
+
+### Entidades
+
+| Tabela | Descrição | Atributos principais |
+|--------|-----------|----------------------|
+| `auth_user` | Usuário do sistema | `username` (UK), `password`, `is_staff` (admin) |
+| `authtoken_token` | Token da API REST | `key` (UK), `user_id` (FK, UK) |
+| `restaurants_restaurant` | Restaurante cadastrado | `name`, `description`, `created_at` |
+| `restaurants_review` | Avaliação (0–5 estrelas + comentário) | `restaurant_id` (FK), `user_id` (FK), `rating`, `comment` |
+
+**Restrição:** `UNIQUE (restaurant_id, user_id)` em `restaurants_review` — cada usuário avalia um restaurante apenas uma vez.
+
+**Observação:** a média de estrelas e a contagem de avaliações são calculadas na aplicação (não são colunas no banco).
+
 ## Como rodar com Docker
 
 1. Clone o repositório e entre na pasta do projeto.

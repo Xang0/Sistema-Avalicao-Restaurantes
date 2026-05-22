@@ -1,3 +1,7 @@
+/**
+ * Guard de rota — protege /admin.
+ * Permite apenas usuário com is_staff=true (admin no Django).
+ */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';

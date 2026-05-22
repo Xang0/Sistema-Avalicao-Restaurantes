@@ -1,3 +1,7 @@
+/**
+ * Layout fixo (shell) — header, menu e footer em todas as telas.
+ * O conteúdo das páginas é renderizado em <router-outlet /> conforme a rota atual.
+ */
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
@@ -14,6 +18,7 @@ import { AuthService } from './services/auth.service';
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
             Restaurantes
           </a>
+          <!-- Menu Admin só aparece se is_staff=true (retornado no login) -->
           @if (auth.isAdmin()) {
             <a routerLink="/admin" routerLinkActive="active">Admin</a>
           }
@@ -27,6 +32,7 @@ import { AuthService } from './services/auth.service';
         </nav>
       </div>
     </header>
+    <!-- Aqui o Router troca Home, Detalhe, Login, etc. -->
     <main class="main container">
       <router-outlet />
     </main>

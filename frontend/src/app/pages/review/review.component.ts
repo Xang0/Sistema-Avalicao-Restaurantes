@@ -1,3 +1,7 @@
+/**
+ * Formulário de avaliação (rota /avaliar/:id, protegida por authGuard).
+ * POST /api/reviews/ com nota 0–5 e comentário; token enviado pelo authInterceptor.
+ */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -81,6 +85,7 @@ export class ReviewComponent implements OnInit {
         },
         error: (err) => {
           this.submitting.set(false);
+          // Mensagens vindas do ReviewSerializer no Django (ex.: já avaliou)
           const msg =
             err?.error?.non_field_errors?.[0] ||
             err?.error?.detail ||

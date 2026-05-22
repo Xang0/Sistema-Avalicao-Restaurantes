@@ -1,3 +1,8 @@
+/**
+ * Interceptor HTTP — adiciona o token de autenticação em todas as requisições.
+ * O Django REST Framework espera: Authorization: Token <chave>
+ * Usado automaticamente em login, avaliações e cadastro de restaurante (admin).
+ */
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '../services/auth.service';
