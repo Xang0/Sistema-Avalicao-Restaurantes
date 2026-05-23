@@ -12,31 +12,33 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   template: `
-    <section class="page-header">
-      <h1>Entrar</h1>
-      <p class="muted">Faça login para avaliar restaurantes.</p>
+    <section class="mb-4">
+      <h1 class="h2">Entrar</h1>
+      <p class="text-muted">Faça login para avaliar restaurantes.</p>
     </section>
 
-    <form class="card form-card narrow" [formGroup]="form" (ngSubmit)="submit()">
-      <label>
-        Usuário
-        <input type="text" formControlName="username" autocomplete="username" />
-      </label>
-      <label>
-        Senha
-        <input type="password" formControlName="password" autocomplete="current-password" />
-      </label>
+    <form class="card shadow-sm form-narrow mx-auto" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="username">Usuário</label>
+          <input id="username" type="text" class="form-control" formControlName="username" autocomplete="username" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Senha</label>
+          <input id="password" type="password" class="form-control" formControlName="password" autocomplete="current-password" />
+        </div>
 
-      @if (error()) {
-        <p class="error">{{ error() }}</p>
-      }
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        }
 
-      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading()">
-        {{ loading() ? 'Entrando...' : 'Entrar' }}
-      </button>
-      <p class="muted center">
-        Não tem conta? <a routerLink="/cadastro">Cadastre-se</a>
-      </p>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid || loading()">
+          {{ loading() ? 'Entrando...' : 'Entrar' }}
+        </button>
+        <p class="text-muted text-center mt-3 mb-0">
+          Não tem conta? <a routerLink="/cadastro">Cadastre-se</a>
+        </p>
+      </div>
     </form>
   `,
 })

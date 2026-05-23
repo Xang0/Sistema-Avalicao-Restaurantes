@@ -12,36 +12,38 @@ import { RestaurantService } from '../../services/restaurant.service';
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   template: `
-    <a [routerLink]="['/restaurantes', restaurantId]" class="back-link">← Voltar</a>
-    <section class="page-header">
-      <h1>Avaliar restaurante</h1>
+    <a [routerLink]="['/restaurantes', restaurantId]" class="btn btn-link ps-0 mb-3">← Voltar</a>
+    <section class="mb-4">
+      <h1 class="h2">Avaliar restaurante</h1>
       @if (restaurantName()) {
-        <p class="muted">{{ restaurantName() }}</p>
+        <p class="text-muted mb-0">{{ restaurantName() }}</p>
       }
     </section>
 
-    <form class="card form-card" [formGroup]="form" (ngSubmit)="submit()">
-      <label>
-        Estrelas (0 a 5)
-        <input type="range" formControlName="rating" min="0" max="5" step="1" />
-        <span class="rating-value">{{ form.value.rating }} ★</span>
-      </label>
+    <form class="card shadow-sm form-wide" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="rating">Estrelas (0 a 5)</label>
+          <input id="rating" type="range" class="form-range" formControlName="rating" min="0" max="5" step="1" />
+          <span class="rating-value">{{ form.value.rating }} ★</span>
+        </div>
 
-      <label>
-        Comentário
-        <textarea formControlName="comment" rows="4" placeholder="Conte sua experiência..."></textarea>
-      </label>
+        <div class="mb-3">
+          <label class="form-label" for="comment">Comentário</label>
+          <textarea id="comment" class="form-control" formControlName="comment" rows="4" placeholder="Conte sua experiência..."></textarea>
+        </div>
 
-      @if (error()) {
-        <p class="error">{{ error() }}</p>
-      }
-      @if (success()) {
-        <p class="success">Avaliação enviada com sucesso!</p>
-      }
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        }
+        @if (success()) {
+          <div class="alert alert-success" role="alert">Avaliação enviada com sucesso!</div>
+        }
 
-      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
-        {{ submitting() ? 'Enviando...' : 'Enviar avaliação' }}
-      </button>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+          {{ submitting() ? 'Enviando...' : 'Enviar avaliação' }}
+        </button>
+      </div>
     </form>
   `,
 })
@@ -85,7 +87,6 @@ export class ReviewComponent implements OnInit {
         },
         error: (err) => {
           this.submitting.set(false);
-          // Mensagens vindas do ReviewSerializer no Django (ex.: já avaliou)
           const msg =
             err?.error?.non_field_errors?.[0] ||
             err?.error?.detail ||

@@ -15,53 +15,55 @@ import { AuthService } from '../../services/auth.service';
   imports: [RouterLink, DatePipe],
   template: `
     @if (loading()) {
-      <p class="muted">Carregando...</p>
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+        Carregando...
+      </div>
     } @else if (error()) {
-      <p class="error">{{ error() }}</p>
-      <a routerLink="/" class="btn btn-secondary">Voltar</a>
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+      <a routerLink="/" class="btn btn-outline-secondary">Voltar</a>
     } @else {
-      <!-- "as r" só é permitido no @if principal, não em @else if -->
       @if (restaurant(); as r) {
-        <a routerLink="/" class="back-link">← Voltar</a>
-        <section class="page-header">
-          <h1>{{ r.name }}</h1>
-          <p>{{ r.description }}</p>
-          <div class="meta">
+        <a routerLink="/" class="btn btn-link ps-0 mb-3">← Voltar</a>
+        <section class="mb-4">
+          <h1 class="h2">{{ r.name }}</h1>
+          <p class="text-muted">{{ r.description }}</p>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
             <span class="stars">{{ starsDisplay(r.average_rating) }}</span>
-            <span class="muted">
+            <small class="text-muted">
               @if (r.review_count > 0) {
                 Média {{ r.average_rating }} · {{ r.review_count }} avaliação(ões)
               } @else {
                 Ainda sem avaliações
               }
-            </span>
+            </small>
           </div>
           @if (auth.isLoggedIn()) {
             <a [routerLink]="['/avaliar', r.id]" class="btn btn-primary">Avaliar este restaurante</a>
           } @else {
-            <p class="hint">
+            <p class="text-muted mb-0">
               <a routerLink="/login">Faça login</a> para enviar sua avaliação.
             </p>
           }
         </section>
 
         <section>
-          <h2>Avaliações</h2>
+          <h2 class="h4 mb-3">Avaliações</h2>
           @if (r.reviews.length === 0) {
-            <p class="muted">Nenhuma avaliação publicada.</p>
+            <p class="text-muted">Nenhuma avaliação publicada.</p>
           } @else {
-            <ul class="review-list">
+            <div class="list-group">
               @for (review of r.reviews; track review.id) {
-                <li class="card review-item">
-                  <div class="review-header">
+                <div class="list-group-item">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <strong>{{ review.username }}</strong>
                     <span class="stars-sm">{{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}</span>
-                    <span class="muted">{{ review.created_at | date: 'dd/MM/yyyy HH:mm' }}</span>
+                    <small class="text-muted">{{ review.created_at | date: 'dd/MM/yyyy HH:mm' }}</small>
                   </div>
-                  <p>{{ review.comment }}</p>
-                </li>
+                  <p class="mb-0">{{ review.comment }}</p>
+                </div>
               }
-            </ul>
+            </div>
           }
         </section>
       }
@@ -78,7 +80,6 @@ export class RestaurantDetailComponent implements OnInit {
   readonly error = signal('');
 
   ngOnInit(): void {
-    // :id vem de app.routes.ts → path 'restaurantes/:id'
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.restaurantService.get(id).subscribe({
       next: (data) => {

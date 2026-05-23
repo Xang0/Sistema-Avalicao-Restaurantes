@@ -18,7 +18,7 @@ Projeto de Implementação Django para a disciplina **GAC116 - Programação Web
 
 - **Backend:** Django 4 + Django REST Framework
 - **Admin:** Django Unfold (tema customizado)
-- **Frontend:** Angular 19 (CSS responsivo customizado)
+- **Frontend:** Angular 19 + **Bootstrap 5** (interface responsiva)
 - **Banco de Dados:** PostgreSQL 14 (com fallback SQLite para dev)
 - **Infraestrutura:** Docker e Docker Compose
 
@@ -49,7 +49,6 @@ erDiagram
         boolean is_active
         datetime date_joined
     }
-
     AUTHTOKEN_TOKEN {
         varchar key PK
         bigint user_id FK UK
@@ -67,7 +66,7 @@ erDiagram
         bigint id PK
         bigint restaurant_id FK
         bigint user_id FK
-        int rating
+        int rating "0 a 5"
         text comment
         datetime created_at
     }
@@ -85,7 +84,6 @@ erDiagram
 | **Restaurant → Review** | 1 : N | Um restaurante recebe várias avaliações. |
 | **User + Restaurant → Review** | — | No máximo **1** avaliação por par (usuário, restaurante). |
 | **User → Token** | 1 : 0..1 | Token de autenticação da API (DRF). |
-
 **Exclusão:** `ON DELETE CASCADE` em `Review` quando `User` ou `Restaurant` é removido.
 
 ### Entidades

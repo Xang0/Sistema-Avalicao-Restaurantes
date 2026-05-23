@@ -1,6 +1,6 @@
 /**
  * Página inicial (rota /).
- * Lista todos os restaurantes via GET /api/restaurants/ e exibe cards com média de estrelas.
+ * Lista todos os restaurantes via GET /api/restaurants/ e exibe cards Bootstrap com média de estrelas.
  */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -12,42 +12,49 @@ import { RestaurantService } from '../../services/restaurant.service';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="page-header">
-      <h1>Restaurantes</h1>
-      <p>Consulte os estabelecimentos e veja as avaliações da comunidade.</p>
+    <section class="mb-4">
+      <h1 class="h2">Restaurantes</h1>
+      <p class="text-muted">Consulte os estabelecimentos e veja as avaliações da comunidade.</p>
     </section>
 
     @if (loading()) {
-      <p class="muted">Carregando...</p>
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+        Carregando...
+      </div>
     } @else if (error()) {
-      <p class="error">{{ error() }}</p>
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
     } @else if (restaurants().length === 0) {
-      <div class="empty-state card">
-        <p>Nenhum restaurante cadastrado ainda.</p>
-        <p class="muted">O administrador pode cadastrar pelo painel Admin ou Django Admin.</p>
+      <div class="card shadow-sm text-center p-4">
+        <p class="mb-1">Nenhum restaurante cadastrado ainda.</p>
+        <p class="text-muted mb-0">O administrador pode cadastrar pelo painel Admin ou Django Admin.</p>
       </div>
     } @else {
-      <div class="grid">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @for (r of restaurants(); track r.id) {
-          <article class="card restaurant-card">
-            <h2>{{ r.name }}</h2>
-            <p class="description">{{ r.description }}</p>
-            <div class="meta">
-              <span class="stars" [attr.aria-label]="ratingLabel(r)">
-                {{ starsDisplay(r.average_rating) }}
-              </span>
-              <span class="muted">
-                @if (r.review_count > 0) {
-                  {{ r.average_rating }} · {{ r.review_count }} avaliação(ões)
-                } @else {
-                  Sem avaliações
-                }
-              </span>
-            </div>
-            <div class="card-actions">
-              <a [routerLink]="['/restaurantes', r.id]" class="btn btn-secondary">Ver detalhes</a>
-            </div>
-          </article>
+          <div class="col">
+            <article class="card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column">
+                <h2 class="card-title h5">{{ r.name }}</h2>
+                <p class="card-text text-muted flex-grow-1">{{ r.description }}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="stars" [attr.aria-label]="ratingLabel(r)">
+                    {{ starsDisplay(r.average_rating) }}
+                  </span>
+                  <small class="text-muted">
+                    @if (r.review_count > 0) {
+                      {{ r.average_rating }} · {{ r.review_count }} avaliação(ões)
+                    } @else {
+                      Sem avaliações
+                    }
+                  </small>
+                </div>
+                <a [routerLink]="['/restaurantes', r.id]" class="btn btn-outline-primary btn-sm align-self-start">
+                  Ver detalhes
+                </a>
+              </div>
+            </article>
+          </div>
         }
       </div>
     }
@@ -56,7 +63,6 @@ import { RestaurantService } from '../../services/restaurant.service';
 export class HomeComponent implements OnInit {
   private readonly restaurantService = inject(RestaurantService);
 
-  // Signals: estado reativo que atualiza o template automaticamente
   readonly restaurants = signal<Restaurant[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
@@ -74,7 +80,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  /** Converte média numérica em representação visual ★/☆ */
   starsDisplay(avg: number | null): string {
     if (avg === null) return '☆☆☆☆☆';
     const full = Math.round(avg);

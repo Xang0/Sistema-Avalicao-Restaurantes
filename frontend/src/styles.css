@@ -1,148 +1,29 @@
 /*
- * Estilos globais da aplicação (layout responsivo, cards, formulários, botões).
- * Usados por todos os componentes via classes como .card, .btn-primary, .grid.
+ * Complementos ao Bootstrap 5 — tema do projeto e elementos específicos (estrelas).
+ * Layout responsivo, grid, cards, forms e navbar vêm do Bootstrap.
  */
 :root {
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --text: #1a1f2e;
-  --muted: #5c667a;
-  --primary: #c45c26;
-  --primary-hover: #a34a1c;
-  --secondary: #2d6a4f;
-  --border: #dde3ea;
-  --error: #b42318;
-  --success: #1b6b3a;
-  --radius: 12px;
-  --shadow: 0 8px 24px rgba(26, 31, 46, 0.08);
-}
-
-* {
-  box-sizing: border-box;
+  --bs-primary: #c45c26;
+  --bs-primary-rgb: 196, 92, 38;
+  --bs-link-color: #c45c26;
+  --bs-link-hover-color: #a34a1c;
 }
 
 body {
-  margin: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
+  background-color: #f4f6f8;
 }
 
-a {
-  color: var(--primary);
-  text-decoration: none;
+.navbar-brand {
+  color: #1a1f2e !important;
 }
 
-a:hover {
-  text-decoration: underline;
+.navbar-brand:hover {
+  color: var(--bs-primary) !important;
 }
 
-.container {
-  width: min(1100px, 92vw);
-  margin: 0 auto;
-}
-
-.header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
-  gap: 1rem;
-}
-
-.logo {
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.nav a.active {
-  color: var(--secondary);
+.nav-link.active {
   font-weight: 600;
-}
-
-.user-badge {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.main {
-  padding: 2rem 0 3rem;
-  min-height: calc(100vh - 140px);
-}
-
-.footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 1rem 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.page-header {
-  margin-bottom: 1.5rem;
-}
-
-.page-header h1 {
-  margin: 0 0 0.35rem;
-}
-
-.page-header p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-}
-
-.restaurant-card h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.2rem;
-}
-
-.description {
-  color: var(--muted);
-  margin: 0 0 1rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
-  margin-bottom: 1rem;
+  color: var(--bs-primary) !important;
 }
 
 .stars,
@@ -151,140 +32,16 @@ a:hover {
   letter-spacing: 1px;
 }
 
-.card-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  font-size: 0.95rem;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-}
-
-.btn-secondary {
-  background: #e8edf2;
-  color: var(--text);
-}
-
-.btn-secondary:hover {
-  background: #d7e0e8;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.form-card {
-  max-width: 560px;
-}
-
-.form-card.narrow {
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-
-input,
-textarea {
-  font: inherit;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
-}
-
-input[type="range"] {
-  padding: 0;
-}
-
 .rating-value {
   font-size: 1.1rem;
   color: #e6a700;
+  font-weight: 600;
 }
 
-.review-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 1rem;
+.form-narrow {
+  max-width: 420px;
 }
 
-.review-item p {
-  margin: 0.5rem 0 0;
-}
-
-.review-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.error {
-  color: var(--error);
-}
-
-.success {
-  color: var(--success);
-}
-
-.hint {
-  margin-top: 1rem;
-}
-
-.center {
-  text-align: center;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 2rem;
-}
-
-@media (max-width: 600px) {
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.form-wide {
+  max-width: 560px;
 }

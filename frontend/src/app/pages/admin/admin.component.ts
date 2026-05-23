@@ -11,34 +11,36 @@ import { RestaurantService } from '../../services/restaurant.service';
   standalone: true,
   imports: [ReactiveFormsModule],
   template: `
-    <section class="page-header">
-      <h1>Painel do Administrador</h1>
-      <p class="muted">Cadastre novos restaurantes para avaliação pelos usuários.</p>
+    <section class="mb-4">
+      <h1 class="h2">Painel do Administrador</h1>
+      <p class="text-muted">Cadastre novos restaurantes para avaliação pelos usuários.</p>
     </section>
 
-    <form class="card form-card" [formGroup]="form" (ngSubmit)="submit()">
-      <label>
-        Nome do restaurante
-        <input type="text" formControlName="name" placeholder="Ex.: Cantina da Esquina" />
-      </label>
-      <label>
-        Descrição
-        <textarea formControlName="description" rows="4" placeholder="Tipo de cozinha, localização..."></textarea>
-      </label>
+    <form class="card shadow-sm form-wide" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="name">Nome do restaurante</label>
+          <input id="name" type="text" class="form-control" formControlName="name" placeholder="Ex.: Cantina da Esquina" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="description">Descrição</label>
+          <textarea id="description" class="form-control" formControlName="description" rows="4" placeholder="Tipo de cozinha, localização..."></textarea>
+        </div>
 
-      @if (error()) {
-        <p class="error">{{ error() }}</p>
-      }
-      @if (success()) {
-        <p class="success">Restaurante cadastrado com sucesso!</p>
-      }
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        }
+        @if (success()) {
+          <div class="alert alert-success" role="alert">Restaurante cadastrado com sucesso!</div>
+        }
 
-      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading()">
-        {{ loading() ? 'Salvando...' : 'Cadastrar restaurante' }}
-      </button>
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading()">
+          {{ loading() ? 'Salvando...' : 'Cadastrar restaurante' }}
+        </button>
+      </div>
     </form>
 
-    <p class="hint muted">
+    <p class="text-muted small mt-3">
       Você também pode gerenciar restaurantes em
       <a href="http://localhost:8000/admin" target="_blank" rel="noopener">Django Admin</a>.
     </p>

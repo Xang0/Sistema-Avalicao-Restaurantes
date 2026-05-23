@@ -12,31 +12,33 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   template: `
-    <section class="page-header">
-      <h1>Cadastro</h1>
-      <p class="muted">Crie sua conta para avaliar restaurantes.</p>
+    <section class="mb-4">
+      <h1 class="h2">Cadastro</h1>
+      <p class="text-muted">Crie sua conta para avaliar restaurantes.</p>
     </section>
 
-    <form class="card form-card narrow" [formGroup]="form" (ngSubmit)="submit()">
-      <label>
-        Usuário
-        <input type="text" formControlName="username" autocomplete="username" />
-      </label>
-      <label>
-        Senha (mín. 6 caracteres)
-        <input type="password" formControlName="password" autocomplete="new-password" />
-      </label>
+    <form class="card shadow-sm form-narrow mx-auto" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="username">Usuário</label>
+          <input id="username" type="text" class="form-control" formControlName="username" autocomplete="username" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Senha (mín. 6 caracteres)</label>
+          <input id="password" type="password" class="form-control" formControlName="password" autocomplete="new-password" />
+        </div>
 
-      @if (error()) {
-        <p class="error">{{ error() }}</p>
-      }
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        }
 
-      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading()">
-        {{ loading() ? 'Cadastrando...' : 'Cadastrar' }}
-      </button>
-      <p class="muted center">
-        Já tem conta? <a routerLink="/login">Entrar</a>
-      </p>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid || loading()">
+          {{ loading() ? 'Cadastrando...' : 'Cadastrar' }}
+        </button>
+        <p class="text-muted text-center mt-3 mb-0">
+          Já tem conta? <a routerLink="/login">Entrar</a>
+        </p>
+      </div>
     </form>
   `,
 })
@@ -60,7 +62,6 @@ export class RegisterComponent {
     const { username, password } = this.form.getRawValue();
     this.auth.register(username!, password!).subscribe({
       next: () => {
-        // Login após cadastro para já deixar o usuário autenticado
         this.auth.login(username!, password!).subscribe({
           next: () => {
             this.loading.set(false);
